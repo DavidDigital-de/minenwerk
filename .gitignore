@@ -1,0 +1,7 @@
+.dart_tool/
+build/
+pubspec.lock
+*.iml
+.idea/
+*.jks
+key.properties
