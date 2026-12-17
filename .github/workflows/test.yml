@@ -1,4 +1,4 @@
-name: Tests
+name: Tests und APK
 on:
   push:
   pull_request:
@@ -17,3 +17,27 @@ jobs:
       - run: flutter pub get
       - run: flutter analyze --no-fatal-infos
       - run: flutter test
+
+  apk:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Android-Ordner erzeugen
+        run: |
+          flutter create --platforms=android --org de.daviddigital --project-name minenwerk .
+          sed -i 's/android:label="minenwerk"/android:label="MINENWERK"/' android/app/src/main/AndroidManifest.xml
+      - run: flutter pub get
+      - run: flutter build apk --release --target-platform android-arm64
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MINENWERK-APK
+          path: build/app/outputs/flutter-apk/app-release.apk

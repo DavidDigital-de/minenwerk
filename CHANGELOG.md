@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0 (Build 2) – 17.12.2026
+- Spielfeld mit Zoom und Verschieben, Umschalter, langem Drücken, Timer und Pause
+- Hauptmenü mit Stufenwahl und Tagesfeld
+- APK-Build über GitHub Actions
+
 ## 0.1.0 (Build 1) – 17.12.2026
 - Spiel-Engine: drei Stufen, sicherer erster Zug, Flaggen, Nachbarn öffnen
 - Speichern und Fortsetzen, Tagesfeld
