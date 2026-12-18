@@ -171,7 +171,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
   Widget _counters() {
     Widget led(String label, String value, Color color, CrossAxisAlignment a) =>
         Expanded(
-          child: Card(
+          child: Panel(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
             child: Column(
               crossAxisAlignment: a,
@@ -235,7 +235,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
       );
     }
 
-    return Card(
+    return Panel(
       radius: 16,
       padding: const EdgeInsets.all(6),
       child: Row(children: [

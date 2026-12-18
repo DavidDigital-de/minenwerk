@@ -83,7 +83,7 @@ class HomeScreen extends StatelessWidget {
             GestureDetector(
               onTap: () => _open(
                   context, 'Tagesfeld', () => dailyGame(DateTime.now())),
-              child: Card(
+              child: Panel(
                 padding: const EdgeInsets.all(16),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,

@@ -58,7 +58,7 @@ class BoardView extends StatelessWidget {
         child: CustomPaint(
             size: size, painter: BoardPainter(game, revision, cw)),
       );
-      final framed = Card(radius: 18, padding: const EdgeInsets.all(7), child: board);
+      final framed = Panel(radius: 18, padding: const EdgeInsets.all(7), child: board);
 
       if (!tall) return Center(child: framed);
       // Experte: Breite passt, hoch wird verschoben und gezoomt.

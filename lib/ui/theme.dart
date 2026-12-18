@@ -7,15 +7,15 @@ const ink = Color(0xFFF2F3F7);
 const muted = Color(0xFFAAB1C6);
 const yellow = Color(0xFFFFCC33);
 const dark = Color(0xFF161A26);
-const stone = Color(0xFFC0C0C0);
+
 const stoneLight = Color(0xFFFFFFFF);
 const stoneShadow = Color(0xFF6E6E6E);
 const ledRed = Color(0xFFFF5A4D);
 const pixelFont = 'PixelifySans';
 
 /// Dunkle Karte mit runden Ecken.
-class Card extends StatelessWidget {
-  const Card({
+class Panel extends StatelessWidget {
+  const Panel({
     super.key,
     required this.child,
     this.radius = 14,
