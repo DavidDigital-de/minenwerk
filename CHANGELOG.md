@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.3.0 (Build 4) – 18.12.2026
+- Moderneres Design: dunkle Karten, flache runde Felder, weichere Zahlenfarben
+
 ## 0.2.1 (Build 3) – 18.12.2026
 - Felder passen sich der Bildschirmbreite an: 16 × 16 ohne Scrollen, Experte nur noch senkrecht verschiebbar
 

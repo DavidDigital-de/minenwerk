@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-const ground = Color(0xFF1B2030);
-const panel = Color(0xFF2A3147);
+const ground = Color(0xFF141826);
+const panel = Color(0xFF1F2538);
 const panelLine = Color(0xFF454E6B);
 const ink = Color(0xFFF2F3F7);
 const muted = Color(0xFFAAB1C6);
@@ -13,33 +13,27 @@ const stoneShadow = Color(0xFF6E6E6E);
 const ledRed = Color(0xFFFF5A4D);
 const pixelFont = 'PixelifySans';
 
-/// Klassischer 3D-Rahmen.
-class Bevel extends StatelessWidget {
-  const Bevel({
+/// Dunkle Karte mit runden Ecken.
+class Card extends StatelessWidget {
+  const Card({
     super.key,
     required this.child,
-    this.sunken = false,
-    this.width = 4,
+    this.radius = 14,
     this.padding = EdgeInsets.zero,
+    this.color = panel,
   });
 
   final Widget child;
-  final bool sunken;
-  final double width;
+  final double radius;
   final EdgeInsets padding;
+  final Color color;
 
   @override
-  Widget build(BuildContext context) {
-    final top = BorderSide(
-        color: sunken ? stoneShadow : stoneLight, width: width);
-    final bottom = BorderSide(
-        color: sunken ? stoneLight : stoneShadow, width: width);
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: stone,
-        border: Border(top: top, left: top, right: bottom, bottom: bottom),
-      ),
-      child: Padding(padding: EdgeInsets.all(width) + padding, child: child),
-    );
-  }
+  Widget build(BuildContext context) => DecoratedBox(
+        decoration: BoxDecoration(
+          color: color,
+          borderRadius: BorderRadius.circular(radius),
+        ),
+        child: Padding(padding: padding, child: child),
+      );
 }

@@ -75,7 +75,7 @@ class HomeScreen extends StatelessWidget {
                 textStyle:
                     const TextStyle(fontSize: 19, fontWeight: FontWeight.w700),
                 shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(6)),
+                    borderRadius: BorderRadius.circular(14)),
               ),
               child: const Text('Spielen'),
             ),
@@ -83,17 +83,17 @@ class HomeScreen extends StatelessWidget {
             GestureDetector(
               onTap: () => _open(
                   context, 'Tagesfeld', () => dailyGame(DateTime.now())),
-              child: Bevel(
-                padding: const EdgeInsets.all(12),
+              child: Card(
+                padding: const EdgeInsets.all(16),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const Text('Tagesfeld',
                         style: TextStyle(
-                            color: dark,
+                            color: ink,
                             fontSize: 18,
                             fontWeight: FontWeight.w700)),
-                    Text(date, style: const TextStyle(color: dark)),
+                    Text(date, style: const TextStyle(color: muted)),
                   ],
                 ),
               ),

@@ -169,36 +169,49 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
   }
 
   Widget _counters() {
-    Widget led(int value) => Container(
-          width: 76,
-          color: const Color(0xFF111111),
-          alignment: Alignment.center,
-          child: Text(
-            value < 0
-                ? '-${min(99, -value).toString().padLeft(2, '0')}'
-                : min(999, value).toString().padLeft(3, '0'),
-            style: const TextStyle(
-                fontFamily: pixelFont, fontSize: 28, color: ledRed),
-          ),
-        );
-
-    return Bevel(
-      padding: const EdgeInsets.all(6),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          led(_game.minesLeft),
-          GestureDetector(
-            onTap: _restart,
-            child: const Bevel(
-              padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-              child: Text('Neu',
-                  style: TextStyle(color: dark, fontWeight: FontWeight.w700)),
+    Widget led(String label, String value, Color color, CrossAxisAlignment a) =>
+        Expanded(
+          child: Card(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+            child: Column(
+              crossAxisAlignment: a,
+              children: [
+                Text(label,
+                    style: const TextStyle(
+                        fontSize: 11, letterSpacing: 1, color: muted)),
+                Text(value,
+                    style: TextStyle(
+                        fontFamily: pixelFont, fontSize: 28, color: color)),
+              ],
             ),
           ),
-          led(_watch.elapsed.inSeconds),
-        ],
-      ),
+        );
+    final left = _game.minesLeft;
+    final mines = left < 0
+        ? '-${min(99, -left).toString().padLeft(2, '0')}'
+        : min(999, left).toString().padLeft(3, '0');
+    final time =
+        min(999, _watch.elapsed.inSeconds).toString().padLeft(3, '0');
+
+    return Row(
+      children: [
+        led('MINEN', mines, ledRed, CrossAxisAlignment.start),
+        const SizedBox(width: 10),
+        GestureDetector(
+          onTap: _restart,
+          child: Container(
+            width: 64,
+            height: 64,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+                color: yellow, borderRadius: BorderRadius.circular(14)),
+            child: const Text('Neu',
+                style: TextStyle(color: ground, fontWeight: FontWeight.w700)),
+          ),
+        ),
+        const SizedBox(width: 10),
+        led('ZEIT', time, yellow, CrossAxisAlignment.end),
+      ],
     );
   }
 
@@ -209,23 +222,22 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
         child: TextButton(
           onPressed: () => setState(() => _flagMode = flag),
           style: TextButton.styleFrom(
-            minimumSize: const Size.fromHeight(60),
+            minimumSize: const Size.fromHeight(56),
             backgroundColor: active ? yellow : Colors.transparent,
             foregroundColor: active ? ground : ink,
             textStyle:
                 const TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
             shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(6)),
+                borderRadius: BorderRadius.circular(12)),
           ),
           child: Text(label),
         ),
       );
     }
 
-    return Container(
+    return Card(
+      radius: 16,
       padding: const EdgeInsets.all(6),
-      decoration: BoxDecoration(
-          color: panel, borderRadius: BorderRadius.circular(10)),
       child: Row(children: [
         segment('Aufdecken', false),
         const SizedBox(width: 8),
