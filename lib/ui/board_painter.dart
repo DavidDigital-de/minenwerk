@@ -3,8 +3,9 @@ import 'package:flutter/material.dart';
 import '../engine/game.dart';
 import 'theme.dart';
 
-const cellWidth = 38.0;
-const cellHeight = 36.0;
+/// Größe bei vollem Platz; kleinere Felder passen sich dem Schirm an.
+const maxCellWidth = 38.0;
+const cellRatio = 36 / 38;
 
 const _numberColors = [
   Color(0x00000000),
@@ -19,7 +20,11 @@ const _numberColors = [
 ];
 
 class BoardPainter extends CustomPainter {
-  BoardPainter(this.game, this.revision);
+  BoardPainter(this.game, this.revision, this.cellWidth)
+      : cellHeight = cellWidth * cellRatio;
+
+  final double cellWidth;
+  final double cellHeight;
 
   final Game game;
 
@@ -28,6 +33,7 @@ class BoardPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
+    final k = cellWidth / maxCellWidth;
     final columns = game.config.width;
     for (var i = 0; i < game.config.cellCount; i++) {
       final rect = Rect.fromLTWH((i % columns) * cellWidth,
@@ -44,23 +50,30 @@ class BoardPainter extends CustomPainter {
         _raised(canvas, rect);
       }
 
+      canvas.save();
+      canvas.translate(rect.center.dx, rect.center.dy);
+      canvas.scale(k);
+      final center = Offset.zero;
+      final sub = Rect.fromCenter(
+          center: center, width: maxCellWidth, height: maxCellWidth * cellRatio);
       if (showMine && !game.isFlagged(i)) {
-        _mine(canvas, rect.center);
+        _mine(canvas, center);
       } else if (game.isFlagged(i)) {
-        _flag(canvas, rect.center);
+        _flag(canvas, center);
         // Falsche Flagge nach verlorener Partie durchstreichen.
         if (game.status == GameStatus.lost && !game.isMine(i)) {
           final cross = Paint()
             ..color = Colors.black
             ..strokeWidth = 3;
-          final r = rect.deflate(8);
+          final r = sub.deflate(8);
           canvas.drawLine(r.topLeft, r.bottomRight, cross);
           canvas.drawLine(r.topRight, r.bottomLeft, cross);
         }
       } else if (game.isOpen(i)) {
         final n = game.adjacentMines(i);
-        if (n > 0) _number(canvas, rect.center, n);
+        if (n > 0) _number(canvas, center, n);
       }
+      canvas.restore();
     }
   }
 
@@ -131,5 +144,7 @@ class BoardPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(BoardPainter old) =>
-      old.revision != revision || old.game != game;
+      old.revision != revision ||
+      old.game != game ||
+      old.cellWidth != cellWidth;
 }

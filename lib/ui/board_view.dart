@@ -21,9 +21,10 @@ class BoardView extends StatelessWidget {
   final void Function(int index) onTap;
   final void Function(int index) onLongPress;
 
-  int? _index(Offset p) {
-    final x = (p.dx / cellWidth).floor();
-    final y = (p.dy / cellHeight).floor();
+  int? _index(Offset p, double cw) {
+    final ch = cw * cellRatio;
+    final x = (p.dx / cw).floor();
+    final y = (p.dy / ch).floor();
     if (x < 0 || y < 0 || x >= game.config.width || y >= game.config.height) {
       return null;
     }
@@ -32,39 +33,43 @@ class BoardView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final size = Size(game.config.width * cellWidth,
-        game.config.height * cellHeight);
-    final board = GestureDetector(
-      key: const Key('board'),
-      onTapUp: (d) {
-        final i = _index(d.localPosition);
-        if (i != null) onTap(i);
-      },
-      onLongPressStart: (d) {
-        final i = _index(d.localPosition);
-        if (i != null) onLongPress(i);
-      },
-      child: CustomPaint(size: size, painter: BoardPainter(game, revision)),
-    );
-
+    final cols = game.config.width;
+    final rows = game.config.height;
     return LayoutBuilder(builder: (context, box) {
-      // 14 px Rahmen um das Raster.
-      final fit = math.min((box.maxWidth - 14) / size.width,
-          (box.maxHeight - 14) / size.height);
+      // 14 px für den Rahmen um das Raster.
+      final availW = box.maxWidth - 14;
+      final availH = box.maxHeight - 14;
+      var cw = math.min(maxCellWidth, availW / cols);
+      // Bis 16 Reihen ganz auf den Schirm, Experte darf höher sein.
+      final tall = rows > 16;
+      if (!tall) cw = math.min(cw, availH / (rows * cellRatio));
+      final size = Size(cols * cw, rows * cw * cellRatio);
+
+      final board = GestureDetector(
+        key: const Key('board'),
+        onTapUp: (d) {
+          final i = _index(d.localPosition, cw);
+          if (i != null) onTap(i);
+        },
+        onLongPressStart: (d) {
+          final i = _index(d.localPosition, cw);
+          if (i != null) onLongPress(i);
+        },
+        child: CustomPaint(
+            size: size, painter: BoardPainter(game, revision, cw)),
+      );
       final framed = Bevel(sunken: true, width: 3, child: board);
 
-      // Kleine Felder: ganz zeigen, notfalls leicht verkleinert.
-      if (game.config.width <= 9) {
-        return Center(
-          child: FittedBox(fit: BoxFit.scaleDown, child: framed),
-        );
-      }
+      if (!tall) return Center(child: framed);
+      // Experte: Breite passt, hoch wird verschoben und gezoomt.
+      final fitH = availH / size.height;
       return ClipRect(
         child: InteractiveViewer(
           constrained: false,
-          minScale: math.min(1, math.max(0.2, fit)),
+          alignment: Alignment.topCenter,
+          minScale: math.min(1, math.max(0.3, fitH)),
           maxScale: 2.5,
-          child: framed,
+          child: SizedBox(width: box.maxWidth, child: Center(child: framed)),
         ),
       );
     });
